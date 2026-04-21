@@ -1,0 +1,80 @@
+---
+name: harness-check
+description: Audit the harness for staleness. Verifies file paths, commands, registration chain, and gotchas against current codebase. Run periodically or after major refactors.
+---
+
+# /harness-check
+
+Verify the harness (CLAUDE.md + skills + settings.json) is still accurate.
+
+## Paths to verify
+
+<!-- file-paths: list every file path from skill steps, key files sections,
+     AND reference implementations cited in skills. Use checklist format:
+       - [ ] `path/to/file` (source: skill-name/SKILL.md step N) -->
+{file-paths}
+
+## Directories to verify
+
+<!-- directories: list every directory from CLAUDE.md layer map. Checklist format:
+       - [ ] `dir/` (CLAUDE.md layer map) -->
+{directories}
+
+## Commands to verify
+
+<!-- commands: table format:
+       | Command | Source | Safe to run? |
+       |---------|--------|-------------|
+       | `command` | source | safe/mutating | -->
+{commands}
+
+## Registration chain
+
+Read these files and verify the chain in CLAUDE.md still matches:
+<!-- registration-chain-files: list format:
+       - `file` — what to check (e.g., "ProviderSet has all current repos") -->
+{registration-chain-files}
+
+## Gotchas
+
+<!-- gotchas: numbered list from CLAUDE.md, each with a verification hint:
+       1. "gotcha text" — check: {how to verify if still true} -->
+{gotchas}
+
+## Build commands (allow-listed)
+
+<!-- build-commands: list every Bash command from `settings.json` `permissions.allow`
+     that exercises the compile or test path. Checklist format:
+       - [ ] `command` — what it verifies, safe/mutating -->
+{build-commands}
+
+## Skill files
+
+<!-- skill-files: list of generated skill paths to audit -->
+{skill-files}
+
+## Steps
+
+1. **Verify directories**: For every directory above, confirm it exists.
+2. **Verify paths**: For every file path above, confirm it exists with Glob.
+3. **Verify commands**: Run safe commands. For mutating ones, verify the Makefile target or script exists.
+4. **Re-validate registration chain**: Read chain files. Does CLAUDE.md description match? New registration points not documented?
+5. **Re-check gotchas**: For each, check if still true or was fixed.
+6. **Run allow-listed build commands**: For each safe build/test command, run it and confirm exit 0. Scope to packages already green — a repo-wide pre-existing failure is out of scope for this audit.
+7. **Audit skill files**: Read each, verify its paths and commands.
+8. **Report**: Print stale/valid/missing items.
+9. **Offer auto-fix**: Propose edits for stale items, apply on approval.
+
+## Report format
+
+```
+Harness check:
+  STALE:
+    {file}:{line} — {what's wrong}
+
+  VALID:
+    {N} paths, {N} directories, {N} commands verified
+
+  MISSING:
+    {new file/pattern not in harness}
+```

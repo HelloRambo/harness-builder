@@ -1,0 +1,15 @@
+{
+  "name": "harness-builder-marketplace",
+  "owner": {
+    "name": "HelloRambo",
+    "url": "https://github.com/HelloRambo"
+  },
+  "plugins": [
+    {
+      "name": "harness-builder",
+      "source": "./",
+      "description": "Analyze any codebase and generate a tailored AI coding harness with self-evolving check/learn skills.",
+      "version": "1.0.0"
+    }
+  ]
+}

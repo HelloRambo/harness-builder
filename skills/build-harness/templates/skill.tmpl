@@ -1,0 +1,34 @@
+---
+name: {skill-name}
+description: {One line: what this skill does and when to use it. Be "pushy" — list trigger phrases explicitly. Max 1024 chars.}
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(grep:*), Bash({build-cmd}:*), Bash({test-cmd}:*){, Bash({extra-cmd}:*) for each additional command this skill actually runs}
+---
+
+# /{skill-name}
+
+## Parameters
+- **{PARAM}**: {description}
+
+## Steps
+
+### 1. {Step name} [DETERMINISTIC]
+```bash
+{exact command}
+```
+
+### 2. {Step name} [JUDGMENT]
+{What to decide, what to look for.}
+
+**Why:** {Explain the reasoning — LLMs generalize better from reasons than from rules.}
+
+Reference:
+- `{path/to/simple-example}` — {why this is a good reference}
+- `{path/to/complex-example}` — {when to use this pattern instead}
+
+### N. Build verification [DETERMINISTIC]
+```bash
+{build-command}
+```
+
+## Key Files
+- `{path}` — {why it matters}

@@ -1,0 +1,66 @@
+---
+name: harness-learn
+description: Improve harness skills based on recent work. Use after completing a task to teach the harness what you learned.
+---
+
+# /harness-learn
+
+Analyze recent work and propose improvements to harness skills.
+
+## Skill inventory
+
+<!-- skill-inventory: table mapping each skill to the file patterns it covers:
+       | Skill | File patterns | Key steps |
+       |-------|--------------|-----------|
+       | `/skill-name` | `pattern/*.go` | step summary | -->
+{skill-inventory}
+
+## Registration chain
+
+<!-- registration-chain: numbered list copied from CLAUDE.md's Development Patterns -->
+{registration-chain}
+
+## Steps
+
+### 1. Identify recent work
+```bash
+git log --oneline -10 2>/dev/null || echo "(no commits yet)"
+git diff --stat HEAD~1 2>/dev/null; git diff --stat --cached; git diff --stat
+```
+The three diff commands run unconditionally (semicolons, not `||`) so all of committed, staged, and unstaged changes are shown. `git log` is guarded for repos with no commits.
+
+Ask the user: "Which task did you just complete?" or infer from files changed.
+
+### 2. Match to a skill
+Compare files changed against the file patterns in the skill inventory above.
+Most specific match wins. If no match, this may be a new skill candidate.
+
+### 3. Read the matched skill
+Read the skill file. List its prescribed steps.
+
+### 4. Diff prescribed vs actual
+
+- **Missing steps**: Developer did something the skill doesn't mention — propose adding.
+- **Wrong commands**: Skill says X, developer ran Y — propose updating.
+- **New gotchas**: Developer hit an error visible in commits — propose adding to CLAUDE.md.
+- **Skipped steps**: Developer skipped a step and it worked — flag for potential removal.
+- **Registration chain changes**: If chain files changed, check if CLAUDE.md needs updating.
+
+### 5. Propose updates
+Show proposed changes:
+```
+Proposed changes to .claude/skills/{skill}/SKILL.md:
+  + Step N.5: {new step}
+  ~ Step M: {updated command}
+  + Gotcha: {new gotcha for CLAUDE.md}
+  - Step K: {flagged as possibly unnecessary}
+```
+
+### 6. Apply
+On approval, edit skill files and CLAUDE.md.
+
+### 7. No-match path
+If no skill matched:
+1. Ask: "This looks like a new workflow. Create a skill for it?"
+2. If yes, generate a new skill from the git history.
+3. Add to CLAUDE.md skills index.

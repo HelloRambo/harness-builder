@@ -1,0 +1,21 @@
+{
+  "name": "harness-builder",
+  "description": "Developer Workflow Harness — Analyzes any codebase and generates CLAUDE.md, workflow skills, settings.json, and self-evolving check/learn skills. Detects development patterns, gotchas, silent failures, and suggests deterministic tools.",
+  "version": "1.0.0",
+  "author": {
+    "name": "HelloRambo",
+    "url": "https://github.com/HelloRambo"
+  },
+  "homepage": "https://github.com/HelloRambo/harness-builder",
+  "repository": "https://github.com/HelloRambo/harness-builder",
+  "license": "Apache-2.0",
+  "keywords": [
+    "harness",
+    "claude-md",
+    "workflow",
+    "development-patterns",
+    "developer-tools",
+    "skills",
+    "codebase-onboarding"
+  ]
+}
